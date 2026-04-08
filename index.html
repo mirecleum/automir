@@ -1,0 +1,2782 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГИА ДЭ ПУ - Пошаговая инструкция | АвтоМир</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1E3A5F 0%, #2d5a8a 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: #1E3A5F;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .progress-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #e0e0e0;
+            z-index: 1;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .step-circle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s ease;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .progress-step.active .step-circle {
+            background: #FF6B00;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .progress-step.completed .step-circle {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .step-label {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            text-align: center;
+            color: #666;
+            max-width: 100px;
+        }
+
+        .progress-step.active .step-label {
+            color: #FF6B00;
+            font-weight: bold;
+        }
+
+        .module-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .module-tab {
+            padding: 15px 25px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1E3A5F;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .module-tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .module-tab.active {
+            background: #FF6B00;
+            color: white;
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            min-height: 500px;
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-header {
+            border-bottom: 3px solid #FF6B00;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .step-header h2 {
+            color: #1E3A5F;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .step-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .instruction-block {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #1E3A5F;
+        }
+
+        .instruction-block h3 {
+            color: #1E3A5F;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .instruction-block ol, .instruction-block ul {
+            margin-left: 25px;
+            line-height: 1.8;
+        }
+
+        .instruction-block li {
+            margin-bottom: 10px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .warning-box::before {
+            content: '⚠️';
+            font-size: 1.5rem;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border: 1px solid #2196F3;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .info-box::before {
+            content: 'ℹ️';
+            font-size: 1.5rem;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border: 1px solid #4CAF50;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .success-box::before {
+            content: '✅';
+            font-size: 1.5rem;
+        }
+
+        .template-preview {
+            border: 2px solid #1E3A5F;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 25px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .template-header {
+            background: #1E3A5F;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .template-header h4 {
+            font-size: 1.1rem;
+        }
+
+        .user-info {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        .template-body {
+            padding: 20px;
+            background: white;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-bar input, .filter-bar select {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .filter-bar input:focus, .filter-bar select:focus {
+            outline: none;
+            border-color: #FF6B00;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .btn-primary {
+            background: #FF6B00;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55f00;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #1E3A5F;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #2d5a8a;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .car-card {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .car-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .car-card.discount-high {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .car-card.out-of-stock {
+            background: #e3f2fd;
+        }
+
+        .car-image {
+            width: 200px;
+            height: 150px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            flex-shrink: 0;
+        }
+
+        .car-info {
+            flex: 1;
+        }
+
+        .car-info h3 {
+            color: #1E3A5F;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .car-card.discount-high .car-info h3 {
+            color: white;
+        }
+
+        .car-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .car-detail {
+            font-size: 0.95rem;
+        }
+
+        .car-detail span {
+            color: #666;
+        }
+
+        .car-card.discount-high .car-detail span {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .price-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .price-original {
+            text-decoration: line-through;
+            color: red;
+            font-size: 1.1rem;
+        }
+
+        .price-final {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1E3A5F;
+        }
+
+        .car-card.discount-high .price-final {
+            color: white;
+        }
+
+        .discount-badge {
+            background: #FF6B00;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .order-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .order-table th, .order-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .order-table th {
+            background: #1E3A5F;
+            color: white;
+            font-weight: 600;
+        }
+
+        .order-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-new {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .status-process {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .status-complete {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .checklist {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .checklist h4 {
+            color: #1E3A5F;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: #4CAF50;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .collapsible {
+            background: #1E3A5F;
+            color: white;
+            cursor: pointer;
+            padding: 18px 25px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .collapsible:hover {
+            background: #2d5a8a;
+        }
+
+        .collapsible::after {
+            content: '▼';
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .collapsible.active::after {
+            transform: rotate(180deg);
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #f8f9fa;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 10px;
+        }
+
+        .collapsible-content.show {
+            max-height: 5000px;
+        }
+
+        .collapsible-inner {
+            padding: 25px;
+        }
+
+        .color-swatch {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 5px 10px 5px 0;
+        }
+
+        .color-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 2px solid #333;
+        }
+
+        .flowchart-container {
+            background: white;
+            border: 2px solid #1E3A5F;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .flowchart-element {
+            margin: 15px auto;
+            text-align: center;
+            position: relative;
+        }
+
+        .flowchart-terminal {
+            background: #1E3A5F;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .flowchart-process {
+            background: #e3f2fd;
+            border: 2px solid #1976d2;
+            padding: 15px 30px;
+            display: inline-block;
+            min-width: 250px;
+        }
+
+        .flowchart-decision {
+            background: #fff3e0;
+            border: 2px solid #f57c00;
+            padding: 20px 30px;
+            display: inline-block;
+            transform: rotate(0deg);
+            position: relative;
+        }
+
+        .flowchart-decision::before {
+            content: '◇';
+            position: absolute;
+            left: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: #f57c00;
+        }
+
+        .flowchart-io {
+            background: #f3e5f5;
+            border: 2px solid #9c27b0;
+            padding: 15px 30px;
+            display: inline-block;
+            transform: skewX(-10deg);
+        }
+
+        .flowchart-io span {
+            display: inline-block;
+            transform: skewX(10deg);
+        }
+
+        .flowchart-arrow {
+            font-size: 2rem;
+            color: #1E3A5F;
+            margin: 10px 0;
+        }
+
+        .flowchart-branch {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: 20px 0;
+        }
+
+        .flowchart-branch-item {
+            text-align: center;
+        }
+
+        .flowchart-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 5px 0;
+            font-weight: bold;
+        }
+
+        .gost-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .gost-table th, .gost-table td {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .gost-table th {
+            background: #1E3A5F;
+            color: white;
+        }
+
+        .gost-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .gost-symbol {
+            width: 80px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .symbol-terminal {
+            width: 70px;
+            height: 35px;
+            background: #e8f5e9;
+            border: 2px solid #4CAF50;
+            border-radius: 20px;
+        }
+
+        .symbol-process {
+            width: 70px;
+            height: 40px;
+            background: #e3f2fd;
+            border: 2px solid #2196F3;
+        }
+
+        .symbol-decision {
+            width: 50px;
+            height: 50px;
+            background: #fff3e0;
+            border: 2px solid #FF9800;
+            transform: rotate(45deg);
+        }
+
+        .symbol-io {
+            width: 70px;
+            height: 40px;
+            background: #f3e5f5;
+            border: 2px solid #9C27B0;
+            transform: skewX(-15deg);
+        }
+
+        .symbol-predefined {
+            width: 70px;
+            height: 40px;
+            background: #fce4ec;
+            border: 2px solid #E91E63;
+            position: relative;
+        }
+
+        .symbol-predefined::before,
+        .symbol-predefined::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 8px;
+            background: #fce4ec;
+            border-right: 2px solid #E91E63;
+        }
+
+        .symbol-predefined::before {
+            left: 0;
+        }
+
+        .symbol-predefined::after {
+            right: 0;
+            border-right: none;
+            border-left: 2px solid #E91E63;
+        }
+
+        .algorithm-step {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            position: relative;
+            padding-left: 70px;
+        }
+
+        .algorithm-step::before {
+            content: attr(data-step);
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: #FF6B00;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .algorithm-step h4 {
+            color: #1E3A5F;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .progress-bar {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .progress-bar::before {
+                display: none;
+            }
+
+            .progress-step {
+                flex: 0 0 calc(25% - 15px);
+            }
+
+            .module-tabs {
+                flex-direction: column;
+            }
+
+            .car-card {
+                flex-direction: column;
+            }
+
+            .car-image {
+                width: 100%;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+            }
+
+            .filter-bar input, .filter-bar select {
+                width: 100%;
+            }
+
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .navigation-buttons .btn {
+                width: 100%;
+            }
+
+            .flowchart-branch {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        .login-preview {
+            max-width: 400px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .login-preview .logo {
+            width: 150px;
+            height: 80px;
+            background: #1E3A5F;
+            border-radius: 8px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .login-preview h3 {
+            color: #1E3A5F;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .guest-link {
+            color: #FF6B00;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-top: 15px;
+            display: block;
+        }
+        .task-box {
+    background: #f3e5f5;
+    border: 2px solid #9c27b0;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.task-box h3 {
+    color: #7b1fa2;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-box h3::before {
+    content: '📝';
+    font-size: 1.3rem;
+}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🚗 ГИА ДЭ ПУ - АвтоМир</h1>
+        <p>Интерактивная пошаговая инструкция по выполнению демонстрационного экзамена</p>
+    </header>
+
+    <div class="container">
+        <!-- Прогресс-бар -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-step active" onclick="showModule(0)">
+                    <div class="step-circle">📋</div>
+                    <span class="step-label">Задание</span>
+                </div>
+                <div class="progress-step active" onclick="showModule(1)">
+                    <div class="step-circle">1</div>
+                    <span class="step-label">База данных</span>
+                </div>
+                <div class="progress-step" onclick="showModule(2)">
+                    <div class="step-circle">2</div>
+                    <span class="step-label">Алгоритм и приложение</span>
+                </div>
+                <div class="progress-step" onclick="showModule(3)">
+                    <div class="step-circle">3</div>
+                    <span class="step-label">CRUD автомобили</span>
+                </div>
+                <div class="progress-step" onclick="showModule(4)">
+                    <div class="step-circle">4</div>
+                    <span class="step-label">Работа с заказами</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Табы модулей -->
+        <div class="module-tabs">
+            <button class="module-tab active" onclick="showModule(0)">📋 Задание</button>
+            <button class="module-tab active" onclick="showModule(1)">Модуль 1: БД</button>
+            <button class="module-tab" onclick="showModule(2)">Модуль 2: Алгоритм</button>
+            <button class="module-tab" onclick="showModule(3)">Модуль 3: CRUD</button>
+            <button class="module-tab" onclick="showModule(4)">Модуль 4: Заказы</button>
+            <button class="module-tab" onclick="showModule(5)">📋 Шаблоны UI</button>
+            <button class="module-tab" onclick="showModule(6)">🎨 Стили</button>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="content-area">
+            <!-- ЗАДАНИЕ -->
+<div class="step-content active" id="module0">
+    <div class="step-header">
+        <h2>📋 Полный текст задания ГИА ДЭ ПУ</h2>
+        <p>Образец задания для демонстрационного экзамена профильного уровня</p>
+    </div>
+
+    <div class="warning-box">
+        <div>
+            <strong>Инструкции для участников ДЭ:</strong>
+            <ul style="margin-top: 10px; margin-left: 20px;">
+                <li>При выполнении заданий участникам ДЭ <strong>запрещен доступ в Интернет</strong>, за исключением разового доступа не более <strong>15 минут</strong></li>
+                <li>Доступ в Интернет может осуществляться для получения справочной информации</li>
+                <li>Доступ должен осуществляться <strong>без авторизации</strong> на сайтах</li>
+                <li><strong>Запрещается</strong> использовать: сетевые диски, мессенджеры, генеративные ИИ, репозитории, сайты вопросов-ответов, социальные сети</li>
+                <li>Контроль за компьютером осуществляется экспертами с помощью удаленного доступа</li>
+            </ul>
+        </div>
+    </div>
+
+    <button class="collapsible active">Модуль 1. Разработка базы данных средствами СУБД</button>
+    <div class="collapsible-content show">
+        <div class="collapsible-inner">
+            <div class="task-box">
+                <h3>Задание модуля 1</h3>
+                <p>Компания занимается продажей автомобилей. Очень важно постоянно получать актуальную информацию об остатках автомобилей в автосалоне, поэтому необходимо реализовать следующие модули.</p>
+                
+                <p style="margin-top: 15px;">При запуске приложения окно входа – первое, что видит пользователь. На ней пользователю предлагается ввести свой логин и пароль, взятый из базы данных, или есть возможность перейти на экран просмотра автомобилей (без фильтрации, сортировки, поиска) в роли гостя.</p>
+                
+                <p style="margin-top: 15px;"><strong>Только после удачной авторизации пользователь получает доступ к остальным модулям системы:</strong></p>
+                <ul style="margin-left: 25px; margin-top: 10px;">
+                    <li><strong>авторизованный клиент</strong> может просматривать автомобили (без фильтрации, сортировки, поиска);</li>
+                    <li><strong>менеджер</strong> может просматривать автомобили (с фильтрацией, сортировкой, поиском), просматривать заказы;</li>
+                    <li><strong>администратор</strong> может просматривать (с фильтрацией, сортировкой, поиском)/добавлять/редактировать/удалять автомобили, просматривать/добавлять/редактировать/удалять заказы.</li>
+                </ul>
+            </div>
+
+            <div class="instruction-block">
+                <h3>Требования к базе данных</h3>
+                <ul>
+                    <li>На основе описания предметной области (Приложение 1) необходимо создать базу данных в выбранной СУБД</li>
+                    <li>Обязательна <strong>3 нормальная форма</strong> с обеспечением ссылочной целостности</li>
+                    <li>Используйте согласованную схему именования</li>
+                    <li>Создайте необходимые первичные и внешние ключи</li>
+                </ul>
+            </div>
+
+            <div class="instruction-block">
+                <h3>ER-диаграмма</h3>
+                <ul>
+                    <li>ER-диаграмма должна быть представлена в формате <strong>PDF</strong></li>
+                    <li>Должна содержать таблицы, связи между ними, атрибуты и ключи</li>
+                    <li>Типами данных на данном этапе можно пренебречь</li>
+                </ul>
+            </div>
+
+            <div class="instruction-block">
+                <h3>Импорт данных</h3>
+                <p>Заказчик системы предоставил файлы с данными (с пометкой import в ресурсах) для переноса в новую систему. Необходимо подготовить данные файлов для импорта и загрузить в разработанную базу данных.</p>
+            </div>
+
+            <div class="success-box">
+                <div>
+                    <strong>Результат:</strong> Создать скрипт БД, или файл конфигурации с данными (.dt) для платформы 1С.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="collapsible">Модуль 2. Разработка алгоритма и создание приложения</button>
+    <div class="collapsible-content">
+        <div class="collapsible-inner">
+            <div class="task-box">
+                <h3>Задание модуля 2</h3>
+                <p><strong>Сформировать алгоритм разработки приложения:</strong> оформить алгоритм в виде блок-схемы, согласно стандарту <strong>ГОСТ 19.701-90</strong>. Документ представить в формате <strong>.pdf</strong>.</p>
+            </div>
+
+            <div class="instruction-block">
+                <h3>Требования к оформлению</h3>
+                <ul>
+                    <li>Компоненты системы должны иметь единый согласованный внешний вид (Приложение 3)</li>
+                    <li>Заголовок окна должен соответствовать назначению</li>
+                    <li>Установить иконку приложения и логотип компании из ресурсов</li>
+                </ul>
+            </div>
+
+            <div class="instruction-block">
+                <h3>Оформление кода</h3>
+                <ul>
+                    <li>Стиль <strong>CamelCase</strong> для C# и Java</li>
+                    <li>Стиль <strong>snake_case</strong> для Python</li>
+                    <li>Не более одной команды в строке</li>
+                </ul>
+            </div>
+
+            <div class="instruction-block">
+                <h3>Список автомобилей — подсветка строк</h3>
+                <ul>
+                    <li>Скидка <strong>>15%</strong> — фон <strong>#4CAF50</strong></li>
+                    <li>Есть скидка — старая цена <strong>перечеркнута красным</strong>, новая чёрным</li>
+                    <li>Нет в наличии — строка <strong>голубым цветом</strong></li>
+                </ul>
+            </div>
+
+            <div class="success-box">
+                <div>
+                    <strong>Результат:</strong> Блок-схема (.pdf), документ со скриншотами (.docx)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="collapsible">Модуль 3. Разработка пользовательского интерфейса</button>
+    <div class="collapsible-content">
+        <div class="collapsible-inner">
+            <div class="task-box">
+                <h3>Задание модуля 3</h3>
+                <p>Создание формы добавления/редактирования автомобилей. Создание кнопки удаления автомобилей.</p>
+            </div>
+
+            <div class="instruction-block">
+                <h3>Навигация и обработка ошибок</h3>
+                <ul>
+                    <li>Последовательный интерфейс с кнопкой «Назад»</li>
+                    <li>Информативные сообщения об ошибках с пиктограммами</li>
+                    <li>Предупреждения о неотвратимых операциях</li>
+                </ul>
+            </div>
+
+            <div class="instruction-block">
+                <h3>Поиск, сортировка, фильтрация (менеджер, администратор)</h3>
+                <ul>
+                    <li><strong>Поиск:</strong> по всем текстовым полям, в реальном времени</li>
+                    <li><strong>Сортировка:</strong> по количеству в наличии (↑/↓)</li>
+                    <li><strong>Фильтрация:</strong> по марке ("Все марки" первым пунктом)</li>
+                    <li>Фильтры работают <strong>совместно</strong></li>
+                </ul>
+            </div>
+
+            <div class="instruction-block">
+                <h3>Форма автомобиля (только администратор)</h3>
+                <ul>
+                    <li>Фото (ограничение <strong>400×300 px</strong>, сохранять в папку приложения)</li>
+                    <li>VIN-номер, марка, модель, категория, описание</li>
+                    <li>Год, цвет, КПП, поставщик</li>
+                    <li>Цена (≥0), пробег (≥0), количество (≥0), скидка</li>
+                    <li><strong>Автомобиль в заказе удалить нельзя!</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <button class="collapsible">Модуль 4. Работа с заказами</button>
+    <div class="collapsible-content">
+        <div class="collapsible-inner">
+            <div class="task-box">
+                <h3>Задание модуля 4</h3>
+                <p>Добавление в функционал Администратора и Менеджера возможность работы с заказами.</p>
+            </div>
+
+            <div class="instruction-block">
+                <h3>Форма заказа (только администратор)</h3>
+                <ul>
+                    <li>Артикул заказа, статус (выпадающий список)</li>
+                    <li>VIN автомобиля, ФИО клиента, телефон</li>
+                    <li>Дата заказа, дата выдачи</li>
+                    <li>Сумма заказа, предоплата</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <div>
+                    <strong>Файлы для загрузки в репозиторий:</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Исходный код (структура с файлами, <strong>НЕ архив</strong>)</li>
+                        <li>Исполняемые файлы</li>
+                        <li>Скрипт базы данных</li>
+                        <li>Графические/текстовые файлы</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="collapsible">Приложение 1. Описание предметной области</button>
+    <div class="collapsible-content">
+        <div class="collapsible-inner">
+            <div class="instruction-block">
+                <h3>ООО «АвтоМир»</h3>
+                <p>Автосалон по продаже новых и подержанных автомобилей.</p>
+                <p style="margin-top: 15px;"><strong>Права доступа:</strong></p>
+                <ul style="margin-top: 10px;">
+                    <li><strong>Гость/Клиент:</strong> просмотр автомобилей (без фильтров)</li>
+                    <li><strong>Менеджер:</strong> просмотр автомобилей (с фильтрами), просмотр заказов</li>
+                    <li><strong>Администратор:</strong> полный CRUD для автомобилей и заказов</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <button class="collapsible">Приложение 3. Руководство по стилю</button>
+    <div class="collapsible-content">
+        <div class="collapsible-inner">
+            <div class="instruction-block">
+                <h3>Цветовая палитра</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px;">
+                    <div style="text-align: center;">
+                        <div class="color-box" style="width: 60px; height: 60px; background: #FFFFFF; margin: 0 auto;"></div>
+                        <p><strong>Основной</strong><br>#FFFFFF</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="color-box" style="width: 60px; height: 60px; background: #1E3A5F; margin: 0 auto;"></div>
+                        <p><strong>Дополнительный</strong><br>#1E3A5F</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="color-box" style="width: 60px; height: 60px; background: #FF6B00; margin: 0 auto;"></div>
+                        <p><strong>Акцент</strong><br>#FF6B00</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="color-box" style="width: 60px; height: 60px; background: #4CAF50; margin: 0 auto;"></div>
+                        <p><strong>Скидка >15%</strong><br>#4CAF50</p>
+                    </div>
+                </div>
+                <p style="margin-top: 15px;"><strong>Шрифт:</strong> Segoe UI</p>
+                <p><strong>Логотип:</strong> не искажать (пропорции, цвет)</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation-buttons">
+        <button class="btn btn-secondary" disabled>← Назад</button>
+        <button class="btn btn-primary" onclick="showModule(1)">Начать: Модуль 1 →</button>
+    </div>
+</div>
+            <!-- МОДУЛЬ 1 -->
+            <div class="step-content" id="module1">
+                <div class="step-header">
+                    <h2>📊 Модуль 1: Разработка базы данных</h2>
+                    <p>Создание структуры БД, ER-диаграммы и импорт данных</p>
+                </div>
+
+                <button class="collapsible">Шаг 1.1: Анализ предметной области</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="instruction-block">
+                            <h3>Определение сущностей</h3>
+                            <p>На основе описания предметной области выделите следующие сущности:</p>
+                            <ul>
+                                <li><strong>Users (Пользователи)</strong> - хранит данные пользователей системы</li>
+                                <li><strong>Roles (Роли)</strong> - справочник ролей (Гость, Клиент, Менеджер, Администратор)</li>
+                                <li><strong>Cars (Автомобили)</strong> - каталог автомобилей</li>
+                                <li><strong>Brands (Марки)</strong> - справочник марок автомобилей</li>
+                                <li><strong>Categories (Категории/Типы кузова)</strong> - справочник типов кузова</li>
+                                <li><strong>Transmissions (КПП)</strong> - справочник типов КПП</li>
+                                <li><strong>Suppliers (Поставщики)</strong> - справочник поставщиков</li>
+                                <li><strong>Orders (Заказы)</strong> - таблица заказов</li>
+                                <li><strong>OrderStatuses (Статусы заказов)</strong> - справочник статусов</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-box">
+                            <div>
+                                <strong>Требование 3НФ:</strong> Все таблицы должны быть приведены к третьей нормальной форме. 
+                                Это означает отсутствие транзитивных зависимостей и вынесение повторяющихся данных в отдельные справочники.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Шаг 1.2: Создание структуры таблиц</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="instruction-block">
+                            <h3>Порядок создания таблиц</h3>
+                            <ol>
+                                <li>Сначала создайте все справочные таблицы (Roles, Brands, Categories, Transmissions, Suppliers, OrderStatuses)</li>
+                                <li>Затем создайте таблицу Users с внешним ключом на Roles</li>
+                                <li>Создайте таблицу Cars с внешними ключами на справочники</li>
+                                <li>В конце создайте таблицу Orders с внешними ключами на Cars, Users и OrderStatuses</li>
+                            </ol>
+                        </div>
+
+                        <div class="warning-box">
+                            <div>
+                                <strong>Важно при создании таблиц:</strong>
+                                <ul>
+                                    <li>Используйте согласованную схему именования (CamelCase или snake_case)</li>
+                                    <li>Создайте первичные ключи (PRIMARY KEY) для всех таблиц</li>
+                                    <li>Настройте внешние ключи (FOREIGN KEY) для связей</li>
+                                    <li>Добавьте ограничения CHECK для Price >= 0, Mileage >= 0, Quantity >= 0</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Шаг 1.3: Создание ER-диаграммы</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="instruction-block">
+                            <h3>Инструменты для создания ER-диаграммы</h3>
+                            <ol>
+                                <li><strong>SQL Server Management Studio:</strong> Database Diagrams</li>
+                                <li><strong>MySQL Workbench:</strong> EER Diagram</li>
+                                <li><strong>draw.io:</strong> Бесплатный онлайн-инструмент</li>
+                                <li><strong>Lucidchart:</strong> Профессиональный инструмент</li>
+                                <li><strong>Visual Paradigm:</strong> UML-диаграммы</li>
+                            </ol>
+                        </div>
+
+                        <div class="warning-box">
+                            <div>
+                                <strong>Требования к ER-диаграмме:</strong>
+                                <ul>
+                                    <li>Формат файла: <strong>PDF</strong></li>
+                                    <li>Должны быть показаны все таблицы</li>
+                                    <li>Обозначены связи между таблицами (линии с указанием типа связи)</li>
+                                    <li>Указаны атрибуты и ключи (PK, FK)</li>
+                                    <li>Типами данных на данном этапе можно пренебречь</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <div>
+                                <strong>Связи в диаграмме:</strong>
+                                <ul>
+                                    <li>Users → Roles (многие к одному)</li>
+                                    <li>Cars → Brands (многие к одному)</li>
+                                    <li>Cars → Categories (многие к одному)</li>
+                                    <li>Cars → Transmissions (многие к одному)</li>
+                                    <li>Cars → Suppliers (многие к одному)</li>
+                                    <li>Orders → Cars (многие к одному)</li>
+                                    <li>Orders → Users (многие к одному)</li>
+                                    <li>Orders → OrderStatuses (многие к одному)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Шаг 1.4: Импорт данных</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="instruction-block">
+                            <h3>Порядок импорта данных</h3>
+                            <ol>
+                                <li>Проанализируйте файлы из Приложения 2 (с пометкой import)</li>
+                                <li>Подготовьте данные (очистите, приведите к нужному формату)</li>
+                                <li><strong>Важно!</strong> Соблюдайте порядок импорта:
+                                    <ul>
+                                        <li>Сначала справочники (Roles, Brands, Categories, Transmissions, Suppliers, OrderStatuses)</li>
+                                        <li>Затем Users</li>
+                                        <li>Затем Cars</li>
+                                        <li>В конце Orders</li>
+                                    </ul>
+                                </li>
+                                <li>Используйте INSERT INTO или инструменты импорта СУБД</li>
+                            </ol>
+                        </div>
+
+                        <div class="success-box">
+                            <div>
+                                <strong>Результат модуля 1:</strong>
+                                <ul>
+                                    <li>Скрипт создания БД (.sql файл)</li>
+                                    <li>ER-диаграмма в формате PDF</li>
+                                    <li>База данных с импортированными данными</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist">
+                    <h4>✅ Чек-лист модуля 1</h4>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m1-1">
+                        <label for="m1-1">База данных создана в выбранной СУБД</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m1-2">
+                        <label for="m1-2">Все таблицы приведены к 3НФ</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m1-3">
+                        <label for="m1-3">Созданы первичные и внешние ключи</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m1-4">
+                        <label for="m1-4">ER-диаграмма экспортирована в PDF</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m1-5">
+                        <label for="m1-5">Данные из файлов импортированы</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m1-6">
+                        <label for="m1-6">Скрипт БД сохранен</label>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" disabled>← Назад</button>
+                    <button class="btn btn-primary" onclick="showModule(2)">Далее: Модуль 2 →</button>
+                </div>
+            </div>
+
+            <!-- МОДУЛЬ 2 -->
+            <div class="step-content" id="module2">
+                <div class="step-header">
+                    <h2>💻 Модуль 2: Разработка алгоритма и приложения</h2>
+                    <p>Создание блок-схемы алгоритма, авторизация и вывод списка автомобилей</p>
+                </div>
+
+                <button class="collapsible active">Шаг 2.1: Создание блок-схемы алгоритма (ГОСТ 19.701-90)</button>
+                <div class="collapsible-content show">
+                    <div class="collapsible-inner">
+                        <div class="instruction-block">
+                            <h3>📐 Что такое блок-схема алгоритма?</h3>
+                            <p>Блок-схема — это графическое представление алгоритма работы программы. Она показывает последовательность операций, условные переходы и потоки данных. Создается по стандарту <strong>ГОСТ 19.701-90</strong>.</p>
+                        </div>
+
+                        <div class="instruction-block">
+                            <h3>🔷 Основные символы блок-схемы по ГОСТ 19.701-90</h3>
+                            <table class="gost-table">
+                                <thead>
+                                    <tr>
+                                        <th>Символ</th>
+                                        <th>Название</th>
+                                        <th>Назначение</th>
+                                        <th>Пример использования</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><div class="gost-symbol"><div class="symbol-terminal"></div></div></td>
+                                        <td><strong>Терминатор</strong><br>(скруглённый прямоугольник)</td>
+                                        <td>Начало или конец алгоритма</td>
+                                        <td>"Начало", "Конец", "Запуск приложения"</td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="gost-symbol"><div class="symbol-process"></div></div></td>
+                                        <td><strong>Процесс</strong><br>(прямоугольник)</td>
+                                        <td>Выполнение операции или действия</td>
+                                        <td>"Загрузить список автомобилей", "Открыть форму редактирования"</td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="gost-symbol"><div class="symbol-decision"></div></div></td>
+                                        <td><strong>Решение</strong><br>(ромб)</td>
+                                        <td>Проверка условия, ветвление</td>
+                                        <td>"Логин верный?", "Роль = Администратор?", "Есть скидка?"</td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="gost-symbol"><div class="symbol-io"></div></div></td>
+                                        <td><strong>Ввод/Вывод</strong><br>(параллелограмм)</td>
+                                        <td>Ввод данных пользователем или вывод информации</td>
+                                        <td>"Ввод логина и пароля", "Вывод списка автомобилей"</td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="gost-symbol"><div class="symbol-predefined"></div></div></td>
+                                        <td><strong>Предопределённый процесс</strong><br>(прямоугольник с линиями)</td>
+                                        <td>Вызов подпрограммы или функции</td>
+                                        <td>"Проверка авторизации()", "ЗагрузитьДанныеИзБД()"</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="instruction-block">
+                            <h3>📝 Пошаговый план создания блок-схемы для АвтоМир</h3>
+                            
+                            <div class="algorithm-step" data-step="1">
+                                <h4>Начало программы</h4>
+                                <p>Символ: <strong>Терминатор</strong></p>
+                                <p>Текст: "Начало" или "Запуск приложения АвтоМир"</p>
+                            </div>
+
+                            <div class="algorithm-step" data-step="2">
+                                <h4>Отображение формы авторизации</h4>
+                                <p>Символ: <strong>Процесс</strong></p>
+                                <p>Текст: "Отобразить форму авторизации"</p>
+                            </div>
+
+                            <div class="algorithm-step" data-step="3">
+                                <h4>Выбор способа входа</h4>
+                                <p>Символ: <strong>Решение</strong></p>
+                                <p>Текст: "Выбран вход как гость?"</p>
+                                <p>Ветви: Да → переход к просмотру как гость; Нет → ввод данных</p>
+                            </div>
+
+                            <div class="algorithm-step" data-step="4">
+                                <h4>Ввод учётных данных</h4>
+                                <p>Символ: <strong>Ввод/Вывод</strong></p>
+                                <p>Текст: "Ввод логина и пароля"</p>
+                            </div>
+
+                            <div class="algorithm-step" data-step="5">
+                                <h4>Проверка данных в БД</h4>
+                                <p>Символ: <strong>Предопределённый процесс</strong></p>
+                                <p>Текст: "Проверка авторизации в БД"</p>
+                            </div>
+
+                            <div class="algorithm-step" data-step="6">
+                                <h4>Условие: данные верны?</h4>
+                                <p>Символ: <strong>Решение</strong></p>
+                                <p>Текст: "Логин и пароль верны?"</p>
+                                <p>Ветви: Да → определение роли; Нет → сообщение об ошибке → возврат к форме</p>
+                            </div>
+
+                            <div class="algorithm-step" data-step="7">
+                                <h4>Определение роли пользователя</h4>
+                                <p>Символ: <strong>Решение</strong> (множественный выбор)</p>
+                                <p>Текст: "Определить роль пользователя"</p>
+                                <p>Ветви: Клиент / Менеджер / Администратор</p>
+                            </div>
+
+                            <div class="algorithm-step" data-step="8">
+                                <h4>Переход в соответствующий интерфейс</h4>
+                                <p>Символ: <strong>Процесс</strong> (для каждой роли)</p>
+                                <p>Тексты: "Открыть интерфейс клиента", "Открыть интерфейс менеджера", "Открыть интерфейс администратора"</p>
+                            </div>
+
+                            <div class="algorithm-step" data-step="9">
+                                <h4>Загрузка данных автомобилей</h4>
+                                <p>Символ: <strong>Предопределённый процесс</strong></p>
+                                <p>Текст: "Загрузить список автомобилей из БД"</p>
+                            </div>
+
+                            <div class="algorithm-step" data-step="10">
+                                <h4>Вывод списка автомобилей</h4>
+                                <p>Символ: <strong>Ввод/Вывод</strong></p>
+                                <p>Текст: "Отобразить список автомобилей"</p>
+                            </div>
+
+                            <div class="algorithm-step" data-step="11">
+                                <h4>Ожидание действий пользователя</h4>
+                                <p>Символ: <strong>Решение</strong></p>
+                                <p>Текст: "Выбрано действие пользователя?"</p>
+                                <p>Ветви: Фильтр/Поиск, Добавить, Редактировать, Удалить, Выход</p>
+                            </div>
+
+                            <div class="algorithm-step" data-step="12">
+                                <h4>Выход из системы</h4>
+                                <p>Символ: <strong>Процесс</strong></p>
+                                <p>Текст: "Выход из учётной записи"</p>
+                                <p>Переход: возврат к форме авторизации (шаг 2)</p>
+                            </div>
+
+                            <div class="algorithm-step" data-step="13">
+                                <h4>Конец программы</h4>
+                                <p>Символ: <strong>Терминатор</strong></p>
+                                <p>Текст: "Конец"</p>
+                            </div>
+                        </div>
+
+                        <div class="instruction-block">
+                            <h3>🎯 Структура блок-схемы (визуальное представление)</h3>
+                            <div class="flowchart-container">
+                                <div class="flowchart-element">
+                                    <div class="flowchart-terminal">НАЧАЛО</div>
+                                </div>
+                                <div class="flowchart-element">
+                                    <div class="flowchart-arrow">↓</div>
+                                </div>
+                                <div class="flowchart-element">
+                                    <div class="flowchart-process">Отобразить форму авторизации</div>
+                                </div>
+                                <div class="flowchart-element">
+                                    <div class="flowchart-arrow">↓</div>
+                                </div>
+                                <div class="flowchart-element">
+                                    <div class="flowchart-decision">Вход как гость?</div>
+                                </div>
+                                <div class="flowchart-branch">
+                                    <div class="flowchart-branch-item">
+                                        <div class="flowchart-label">ДА</div>
+                                        <div class="flowchart-arrow">↓</div>
+                                        <div class="flowchart-process">Установить роль = Гость</div>
+                                    </div>
+                                    <div class="flowchart-branch-item">
+                                        <div class="flowchart-label">НЕТ</div>
+                                        <div class="flowchart-arrow">↓</div>
+                                        <div class="flowchart-io"><span>Ввод логина и пароля</span></div>
+                                    </div>
+                                </div>
+                                <div class="flowchart-element">
+                                    <div class="flowchart-arrow">↓</div>
+                                </div>
+                                <div class="flowchart-element">
+                                    <div class="flowchart-decision">Данные верны?</div>
+                                </div>
+                                <div class="flowchart-branch">
+                                    <div class="flowchart-branch-item">
+                                        <div class="flowchart-label">НЕТ</div>
+                                        <div class="flowchart-arrow">↓</div>
+                                        <div class="flowchart-io"><span>Сообщение об ошибке</span></div>
+                                        <div class="flowchart-arrow">↺ к форме авторизации</div>
+                                    </div>
+                                    <div class="flowchart-branch-item">
+                                        <div class="flowchart-label">ДА</div>
+                                        <div class="flowchart-arrow">↓</div>
+                                        <div class="flowchart-process">Определить роль пользователя</div>
+                                    </div>
+                                </div>
+                                <div class="flowchart-element">
+                                    <div class="flowchart-arrow">↓</div>
+                                </div>
+                                <div class="flowchart-element">
+                                    <div class="flowchart-process">Открыть интерфейс согласно роли</div>
+                                </div>
+                                <div class="flowchart-element">
+                                    <div class="flowchart-arrow">↓</div>
+                                </div>
+                                <div class="flowchart-element">
+                                    <div class="flowchart-io"><span>Отобразить список автомобилей</span></div>
+                                </div>
+                                <div class="flowchart-element">
+                                    <div class="flowchart-arrow">↓</div>
+                                </div>
+                                <div class="flowchart-element">
+                                    <div class="flowchart-decision">Выбрано действие?</div>
+                                </div>
+                                <div class="flowchart-element" style="font-size: 0.9rem; color: #666;">
+                                    (Добавить / Редактировать / Удалить / Фильтр / Поиск / Выход)
+                                </div>
+                                <div class="flowchart-element">
+                                    <div class="flowchart-arrow">↓</div>
+                                </div>
+                                <div class="flowchart-element">
+                                    <div class="flowchart-terminal">КОНЕЦ</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="instruction-block">
+                            <h3>📋 Рекомендации по оформлению</h3>
+                            <ol>
+                                <li><strong>Направление потока:</strong> сверху вниз, слева направо</li>
+                                <li><strong>Стрелки:</strong> все переходы обозначайте стрелками</li>
+                                <li><strong>Подписи условий:</strong> около ромбов укажите "Да" и "Нет"</li>
+                                <li><strong>Единый стиль:</strong> одинаковый размер однотипных блоков</li>
+                                <li><strong>Читаемость:</strong> текст должен быть понятным и кратким</li>
+                                <li><strong>Нумерация:</strong> можно добавить номера шагов для удобства</li>
+                            </ol>
+                        </div>
+
+                        <div class="warning-box">
+                            <div>
+                                <strong>Требования к сдаче:</strong>
+                                <ul>
+                                    <li>Формат файла: <strong>PDF</strong></li>
+                                    <li>Стандарт: <strong>ГОСТ 19.701-90</strong></li>
+                                    <li>Должна отражать полный алгоритм работы приложения</li>
+                                    <li>Включить все основные сценарии (авторизация, просмотр, CRUD)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <div>
+                                <strong>Инструменты для создания блок-схем:</strong>
+                                <ul>
+                                    <li><strong>draw.io (diagrams.net)</strong> — бесплатный, есть шаблоны ГОСТ</li>
+                                    <li><strong>Microsoft Visio</strong> — профессиональный инструмент</li>
+                                    <li><strong>Lucidchart</strong> — онлайн-сервис</li>
+                                    <li><strong>yEd Graph Editor</strong> — бесплатный десктопный</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Шаг 2.2: Создание проекта приложения</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="instruction-block">
+                            <h3>Порядок создания проекта</h3>
+                            <ol>
+                                <li>Создайте новый проект в выбранной среде разработки</li>
+                                <li>Настройте подключение к базе данных</li>
+                                <li>Установите иконку приложения (из ресурсов)</li>
+                                <li>Создайте главную форму с логотипом</li>
+                                <li>Настройте единый стиль оформления согласно руководству</li>
+                            </ol>
+                        </div>
+
+                        <div class="info-box">
+                            <div>
+                                <strong>Требования к оформлению кода:</strong>
+                                <ul>
+                                    <li>C# и Java: стиль <strong>CamelCase</strong></li>
+                                    <li>Python: стиль <strong>snake_case</strong></li>
+                                    <li>1C: согласно стандарту 1С</li>
+                                    <li>Не более одной команды в строке</li>
+                                    <li>Идентификаторы должны отражать назначение</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Шаг 2.3: Реализация авторизации</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="template-preview" style="background: #1E3A5F; padding: 50px;">
+                            <div class="login-preview">
+                                <div class="logo">🚗 АвтоМир</div>
+                                <h3>Вход в систему</h3>
+                                <div class="form-group">
+                                    <input type="text" placeholder="Логин" style="width: 100%;">
+                                </div>
+                                <div class="form-group">
+                                    <input type="password" placeholder="Пароль" style="width: 100%;">
+                                </div>
+                                <button class="btn btn-primary" style="width: 100%; margin-bottom: 15px;">Войти</button>
+                                <a class="guest-link">Войти как гость</a>
+                            </div>
+                        </div>
+
+                        <div class="instruction-block">
+                            <h3>Требования к авторизации</h3>
+                            <ul>
+                                <li>Форма авторизации — первое, что видит пользователь</li>
+                                <li>Проверка логина и пароля из базы данных</li>
+                                <li>Возможность входа как гость (без авторизации)</li>
+                                <li>После входа — отображение ФИО в правом верхнем углу</li>
+                                <li>Возможность выхода на экран авторизации</li>
+                            </ul>
+                        </div>
+
+                        <div class="instruction-block">
+                            <h3>Права доступа по ролям</h3>
+                            <table class="gost-table">
+                                <thead>
+                                    <tr>
+                                        <th>Роль</th>
+                                        <th>Просмотр автомобилей</th>
+                                        <th>Фильтры/Поиск</th>
+                                        <th>CRUD автомобили</th>
+                                        <th>Просмотр заказов</th>
+                                        <th>CRUD заказы</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Гость</strong></td>
+                                        <td>✅ Да</td>
+                                        <td>❌ Нет</td>
+                                        <td>❌ Нет</td>
+                                        <td>❌ Нет</td>
+                                        <td>❌ Нет</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Клиент</strong></td>
+                                        <td>✅ Да</td>
+                                        <td>❌ Нет</td>
+                                        <td>❌ Нет</td>
+                                        <td>❌ Нет</td>
+                                        <td>❌ Нет</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Менеджер</strong></td>
+                                        <td>✅ Да</td>
+                                        <td>✅ Да</td>
+                                        <td>❌ Нет</td>
+                                        <td>✅ Да</td>
+                                        <td>❌ Нет</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Администратор</strong></td>
+                                        <td>✅ Да</td>
+                                        <td>✅ Да</td>
+                                        <td>✅ Да</td>
+                                        <td>✅ Да</td>
+                                        <td>✅ Да</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Шаг 2.4: Вывод списка автомобилей</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="info-box">
+                            <div>
+                                <strong>Правила отображения:</strong>
+                                <ul>
+                                    <li>Скидка &gt; 15% → фон строки <span class="color-swatch"><span class="color-box" style="background: #4CAF50; width: 25px; height: 25px;"></span> #4CAF50</span></li>
+                                    <li>Количество = 0 → фон строки голубой</li>
+                                    <li>Есть скидка → старая цена <span style="text-decoration: line-through; color: red;">перечеркнута красным</span>, новая чёрным</li>
+                                    <li>Нет изображения → показать picture.png (заглушка)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <p style="margin: 15px 0;"><strong>Смотрите вкладку "Шаблоны UI" для примера внешнего вида списка автомобилей</strong></p>
+                    </div>
+                </div>
+
+                <div class="checklist">
+                    <h4>✅ Чек-лист модуля 2</h4>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m2-1">
+                        <label for="m2-1">Блок-схема создана по ГОСТ 19.701-90 (PDF)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m2-2">
+                        <label for="m2-2">Единый стиль оформления согласно руководству</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m2-3">
+                        <label for="m2-3">Установлены иконка приложения и логотип</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m2-4">
+                        <label for="m2-4">База данных подключена к приложению</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m2-5">
+                        <label for="m2-5">Авторизация работает (4 роли + гость)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m2-6">
+                        <label for="m2-6">Отображается ФИО в правом верхнем углу</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m2-7">
+                        <label for="m2-7">Список автомобилей выводится корректно</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m2-8">
+                        <label for="m2-8">Подсветка строк по условиям (скидка, наличие)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m2-9">
+                        <label for="m2-9">Картинка-заглушка для отсутствующих фото</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m2-10">
+                        <label for="m2-10">Документ со скриншотами работы системы (DOCX)</label>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" onclick="showModule(1)">← Модуль 1</button>
+                    <button class="btn btn-primary" onclick="showModule(3)">Далее: Модуль 3 →</button>
+                </div>
+            </div>
+
+            <!-- МОДУЛЬ 3 -->
+            <div class="step-content" id="module3">
+                <div class="step-header">
+                    <h2>🔧 Модуль 3: CRUD операции для автомобилей</h2>
+                    <p>Фильтрация, сортировка, поиск, добавление, редактирование, удаление</p>
+                </div>
+
+                <button class="collapsible">Шаг 3.1: Навигация и обработка исключений</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="instruction-block">
+                            <h3>Требования к навигации</h3>
+                            <ul>
+                                <li>Последовательный пользовательский интерфейс</li>
+                                <li>Возможность перемещения между окнами</li>
+                                <li>Кнопка "Назад" для возврата</li>
+                                <li>Соответствующий заголовок на каждом окне</li>
+                            </ul>
+                        </div>
+
+                        <div class="warning-box">
+                            <div>
+                                <strong>Обработка исключений:</strong>
+                                <ul>
+                                    <li>Уведомления о совершаемых ошибках</li>
+                                    <li>Предупреждения о неотвратимых операциях</li>
+                                    <li>Соответствующие заголовки и пиктограммы</li>
+                                    <li>Информативные тексты сообщений</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <div>
+                                <strong>Комментарии в коде:</strong> Используйте комментарии только в неочевидных местах, где требуется дополнительное пояснение.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Шаг 3.2: Поиск, сортировка, фильтрация</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="info-box">
+                            <div>
+                                <strong>Доступно для: Менеджер, Администратор</strong>
+                                <ul>
+                                    <li><strong>Поиск:</strong> По всем текстовым полям одновременно (марка, модель, VIN, цвет, описание)</li>
+                                    <li><strong>Сортировка:</strong> По количеству в наличии (по возрастанию и по убыванию)</li>
+                                    <li><strong>Фильтрация:</strong> По марке автомобиля (первый пункт — "Все марки")</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="warning-box">
+                            <div>
+                                <strong>Важно:</strong>
+                                <ul>
+                                    <li>Все фильтры работают <strong>в реальном времени</strong> (без кнопки "Применить")</li>
+                                    <li>Фильтры работают <strong>совместно</strong> друг с другом</li>
+                                    <li>Параметры сортировки сохраняются при фильтрации</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Шаг 3.3: Добавление и редактирование автомобиля</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="instruction-block">
+                            <h3>Поля формы автомобиля</h3>
+                            <ul>
+                                <li>Фото автомобиля (с возможностью загрузки)</li>
+                                <li>VIN-номер</li>
+                                <li>Марка (выпадающий список)</li>
+                                <li>Модель</li>
+                                <li>Категория/Тип кузова (выпадающий список)</li>
+                                <li>Описание</li>
+                                <li>Год выпуска</li>
+                                <li>Цвет</li>
+                                <li>Тип КПП (выпадающий список)</li>
+                                <li>Поставщик (выпадающий список)</li>
+                                <li>Цена (может включать сотые части, не может быть отрицательной)</li>
+                                <li>Пробег (не может быть отрицательным)</li>
+                                <li>Количество в наличии (не может быть отрицательным)</li>
+                                <li>Действующая скидка</li>
+                            </ul>
+                        </div>
+
+                        <div class="warning-box">
+                            <div>
+                                <strong>Требования к изображениям:</strong>
+                                <ul>
+                                    <li>Ограничение размера: <strong>400×300 пикселей</strong></li>
+                                    <li>Сохранение в папку с приложением</li>
+                                    <li>В БД хранится только путь к файлу</li>
+                                    <li>При замене — удаление старого файла</li>
+                                    <li>При отсутствии — показать picture.png</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <div>
+                                <strong>Особенности:</strong>
+                                <ul>
+                                    <li>ID при добавлении не отображается, вычисляется автоматически</li>
+                                    <li>ID при редактировании только для чтения</li>
+                                    <li>Невозможно открыть более одного окна редактирования</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Шаг 3.4: Удаление автомобиля</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="warning-box">
+                            <div>
+                                <strong>Правило:</strong> Автомобиль, который присутствует в заказе, <strong>удалить нельзя!</strong>
+                                <p style="margin-top: 10px;">Перед удалением необходимо проверить наличие связанных заказов в БД.</p>
+                            </div>
+                        </div>
+
+                        <div class="instruction-block">
+                            <h3>Алгоритм удаления</h3>
+                            <ol>
+                                <li>Пользователь выбирает автомобиль</li>
+                                <li>Нажимает кнопку "Удалить"</li>
+                                <li>Система проверяет наличие заказов с этим автомобилем</li>
+                                <li>Если есть заказы — показать ошибку</li>
+                                <li>Если нет — запросить подтверждение</li>
+                                <li>После подтверждения — удалить из БД и файл изображения</li>
+                                <li>Обновить список автомобилей</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist">
+                    <h4>✅ Чек-лист модуля 3</h4>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-1">
+                        <label for="m3-1">Последовательная навигация между окнами</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-2">
+                        <label for="m3-2">Кнопка "Назад" работает корректно</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-3">
+                        <label for="m3-3">Информативные сообщения об ошибках</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-4">
+                        <label for="m3-4">Предупреждения о неотвратимых операциях</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-5">
+                        <label for="m3-5">Поиск по всем текстовым полям в реальном времени</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-6">
+                        <label for="m3-6">Сортировка по количеству (↑/↓)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-7">
+                        <label for="m3-7">Фильтрация по марке (с пунктом "Все марки")</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-8">
+                        <label for="m3-8">Фильтры работают совместно</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-9">
+                        <label for="m3-9">Форма добавления автомобиля</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-10">
+                        <label for="m3-10">Форма редактирования автомобиля</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-11">
+                        <label for="m3-11">Валидация всех полей формы</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-12">
+                        <label for="m3-12">Загрузка/замена изображения (400×300)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-13">
+                        <label for="m3-13">Удаление старого фото при замене</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-14">
+                        <label for="m3-14">Блокировка множественного редактирования</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-15">
+                        <label for="m3-15">Удаление автомобиля с проверкой заказов
+                                                </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-16">
+                        <label for="m3-16">Обновление списка после CRUD операций</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3-17">
+                        <label for="m3-17">Комментарии в неочевидных местах кода</label>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" onclick="showModule(2)">← Модуль 2</button>
+                    <button class="btn btn-primary" onclick="showModule(4)">Далее: Модуль 4 →</button>
+                </div>
+            </div>
+
+            <!-- МОДУЛЬ 4 -->
+            <div class="step-content" id="module4">
+                <div class="step-header">
+                    <h2>📋 Модуль 4: Работа с заказами</h2>
+                    <p>Просмотр, добавление, редактирование и удаление заказов</p>
+                </div>
+
+                <button class="collapsible">Шаг 4.1: Кнопка "Заказы" и список заказов</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="info-box">
+                            <div>
+                                <strong>Доступ к заказам:</strong>
+                                <ul>
+                                    <li><strong>Менеджер:</strong> Только просмотр списка заказов</li>
+                                    <li><strong>Администратор:</strong> Просмотр, добавление, редактирование, удаление</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="instruction-block">
+                            <h3>Требования к интерфейсу</h3>
+                            <ul>
+                                <li>Добавить кнопку "Заказы" в интерфейсы Менеджера и Администратора</li>
+                                <li>При нажатии открывается список всех заказов</li>
+                                <li>Для Администратора — кнопки "Добавить", "Редактировать", "Удалить"</li>
+                                <li>Для Менеджера — только просмотр без кнопок редактирования</li>
+                            </ul>
+                        </div>
+
+                        <p style="margin: 15px 0;"><strong>Смотрите вкладку "Шаблоны UI" для примера внешнего вида списка заказов</strong></p>
+                    </div>
+                </div>
+
+                <button class="collapsible">Шаг 4.2: Добавление и редактирование заказа</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="instruction-block">
+                            <h3>Поля формы заказа</h3>
+                            <ul>
+                                <li><strong>Артикул заказа</strong> — уникальный номер заказа</li>
+                                <li><strong>Статус заказа</strong> — выпадающий список (Новый, В обработке, Завершен, Отменен)</li>
+                                <li><strong>VIN автомобиля</strong> — выбор из списка автомобилей</li>
+                                <li><strong>ФИО клиента</strong> — данные клиента</li>
+                                <li><strong>Телефон клиента</strong> — контактный телефон</li>
+                                <li><strong>Дата заказа</strong> — когда создан заказ</li>
+                                <li><strong>Дата выдачи</strong> — планируемая/фактическая дата выдачи</li>
+                                <li><strong>Сумма заказа</strong> — общая стоимость</li>
+                                <li><strong>Предоплата</strong> — внесенный аванс</li>
+                            </ul>
+                        </div>
+
+                        <div class="warning-box">
+                            <div>
+                                <strong>Валидация:</strong>
+                                <ul>
+                                    <li>Все обязательные поля должны быть заполнены</li>
+                                    <li>Сумма заказа не может быть отрицательной</li>
+                                    <li>Предоплата не может превышать сумму заказа</li>
+                                    <li>Дата выдачи не может быть раньше даты заказа</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Шаг 4.3: Удаление заказа</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="instruction-block">
+                            <h3>Алгоритм удаления заказа</h3>
+                            <ol>
+                                <li>Пользователь выбирает заказ в списке</li>
+                                <li>Нажимает кнопку "Удалить"</li>
+                                <li>Система показывает диалог подтверждения</li>
+                                <li>При подтверждении — удаление из БД</li>
+                                <li>Обновление списка заказов</li>
+                            </ol>
+                        </div>
+
+                        <div class="info-box">
+                            <div>
+                                <strong>Примечание:</strong> В отличие от автомобилей, заказы можно удалять без дополнительных проверок (нет зависимых записей).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Шаг 4.4: Финальная проверка и сдача</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="success-box">
+                            <div>
+                                <strong>Файлы для загрузки в репозиторий:</strong>
+                                <ul>
+                                    <li>📁 Исходный код приложения (структура с файлами, <strong>НЕ архив</strong>)</li>
+                                    <li>📦 Исполняемые файлы (.exe или аналог)</li>
+                                    <li>📄 Файл скрипта базы данных (.sql)</li>
+                                    <li>📊 ER-диаграмма (.pdf)</li>
+                                    <li>📋 Блок-схема алгоритма (.pdf)</li>
+                                    <li>📸 Документ со скриншотами (.docx)</li>
+                                    <li>🖼️ Графические файлы (изображения автомобилей)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="warning-box">
+                            <div>
+                                <strong>Перед сдачей обязательно проверьте:</strong>
+                                <ul>
+                                    <li>Приложение запускается без ошибок</li>
+                                    <li>Все роли работают корректно (гость, клиент, менеджер, администратор)</li>
+                                    <li>CRUD операции выполняются для автомобилей и заказов</li>
+                                    <li>Фильтры и поиск функционируют в реальном времени</li>
+                                    <li>Код оформлен согласно стандартам (CamelCase/snake_case)</li>
+                                    <li>Комментарии присутствуют в сложных местах</li>
+                                    <li>Все файлы загружены в репозиторий</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist">
+                    <h4>✅ Чек-лист модуля 4</h4>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m4-1">
+                        <label for="m4-1">Кнопка "Заказы" в интерфейсах Менеджера и Администратора</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m4-2">
+                        <label for="m4-2">Списо�� заказов отображается корректно</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m4-3">
+                        <label for="m4-3">Форма добавления заказа работает</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m4-4">
+                        <label for="m4-4">Форма редактирования заказа работает</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m4-5">
+                        <label for="m4-5">Удаление заказа с подтверждением</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m4-6">
+                        <label for="m4-6">Обновление списка после CRUD операций</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m4-7">
+                        <label for="m4-7">Все файлы загружены в репозиторий</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m4-8">
+                        <label for="m4-8">Приложение протестировано и работает без ошибок</label>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" onclick="showModule(3)">← Модуль 3</button>
+                    <button class="btn btn-primary" onclick="showModule(5)">Смотреть шаблоны UI →</button>
+                </div>
+            </div>
+
+            <!-- ШАБЛОНЫ UI -->
+            <div class="step-content" id="module5">
+                <div class="step-header">
+                    <h2>📱 Шаблоны пользовательского интерфейса</h2>
+                    <p>Образцы отображения списков автомобилей и заказов</p>
+                </div>
+
+                <button class="collapsible active">Шаблон списка автомобилей</button>
+                <div class="collapsible-content show">
+                    <div class="collapsible-inner">
+                        <div class="template-preview">
+                            <div class="template-header">
+                                <h4>🚗 АвтоМир - Каталог автомобилей</h4>
+                                <div class="user-info">👤 Администратор А.А.</div>
+                            </div>
+                            <div class="template-body">
+                                <div class="filter-bar">
+                                    <input type="text" placeholder="🔍 Поиск по марке, модели, VIN, цвету..." style="flex: 1; min-width: 250px;">
+                                    <select style="min-width: 180px;">
+                                        <option>Все марки</option>
+                                        <option>Toyota</option>
+                                        <option>BMW</option>
+                                        <option>Mercedes-Benz</option>
+                                    </select>
+                                    <select style="min-width: 200px;">
+                                        <option>Сортировка</option>
+                                        <option>По количеству ↑</option>
+                                        <option>По количеству ↓</option>
+                                    </select>
+                                    <button class="btn btn-primary">+ Добавить автомобиль</button>
+                                </div>
+
+                                <!-- Карточка 1: Обычная -->
+                                <div class="car-card">
+                                    <div class="car-image">
+                                        <span style="font-size: 3rem;">🚗</span>
+                                    </div>
+                                    <div class="car-info">
+                                        <h3>Toyota Camry</h3>
+                                        <div class="car-details">
+                                            <div class="car-detail"><span>Категория:</span> Седан</div>
+                                            <div class="car-detail"><span>Год:</span> 2023</div>
+                                            <div class="car-detail"><span>Цвет:</span> Белый</div>
+                                            <div class="car-detail"><span>КПП:</span> Автомат</div>
+                                            <div class="car-detail"><span>Пробег:</span> 0 км</div>
+                                            <div class="car-detail"><span>В наличии:</span> 3 шт.</div>
+                                        </div>
+                                        <p style="color: #666; margin-bottom: 10px;">Комфортный седан бизнес-класса с отличной динамикой и экономичным расходом топлива...</p>
+                                        <div class="price-section">
+                                            <span class="price-final">2 850 000 ₽</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Карточка 2: Со скидкой больше 15% (зеленый фон) -->
+                                <div class="car-card discount-high">
+                                    <div class="car-image" style="background: rgba(255,255,255,0.2);">
+                                        <span style="font-size: 3rem;">🚙</span>
+                                    </div>
+                                    <div class="car-info">
+                                        <h3>BMW X5</h3>
+                                        <div class="car-details">
+                                            <div class="car-detail"><span>Категория:</span> Кроссовер</div>
+                                            <div class="car-detail"><span>Год:</span> 2022</div>
+                                            <div class="car-detail"><span>Цвет:</span> Черный</div>
+                                            <div class="car-detail"><span>КПП:</span> Автомат</div>
+                                            <div class="car-detail"><span>Пробег:</span> 15 000 км</div>
+                                            <div class="car-detail"><span>В наличии:</span> 1 шт.</div>
+                                        </div>
+                                        <p style="opacity: 0.9; margin-bottom: 10px;">Премиальный кроссовер с полным приводом xDrive и мощным двигателем...</p>
+                                        <div class="price-section">
+                                            <span class="price-original" style="color: #ffcdd2;">6 500 000 ₽</span>
+                                            <span class="price-final" style="color: white;">5 200 000 ₽</span>
+                                            <span class="discount-badge">-20%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Карточка 3: Нет в наличии (голубой фон) -->
+                                <div class="car-card out-of-stock">
+                                    <div class="car-image">
+                                        <span style="font-size: 3rem;">🚕</span>
+                                    </div>
+                                    <div class="car-info">
+                                        <h3>Mercedes-Benz E-Class</h3>
+                                        <div class="car-details">
+                                            <div class="car-detail"><span>Категория:</span> Седан</div>
+                                            <div class="car-detail"><span>Год:</span> 2023</div>
+                                            <div class="car-detail"><span>Цвет:</span> Серебристый</div>
+                                            <div class="car-detail"><span>КПП:</span> Автомат</div>
+                                            <div class="car-detail"><span>Пробег:</span> 0 км</div>
+                                            <div class="car-detail"><span>В наличии:</span> <strong style="color: red;">0 шт.</strong></div>
+                                        </div>
+                                        <p style="color: #666; margin-bottom: 10px;">Элегантный бизнес-седан с передовыми технологиями безопасности...</p>
+                                        <div class="price-section">
+                                            <span class="price-final">5 900 000 ₽</span>
+                                            <span style="background: #90caf9; color: #1565c0; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem;">Нет в наличии</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Карточка 4: Со скидкой менее 15% (обычный фон) -->
+                                <div class="car-card">
+                                    <div class="car-image">
+                                        <span style="font-size: 3rem;">🚐</span>
+                                    </div>
+                                    <div class="car-info">
+                                        <h3>Volkswagen Passat</h3>
+                                        <div class="car-details">
+                                            <div class="car-detail"><span>Категория:</span> Универсал</div>
+                                            <div class="car-detail"><span>Год:</span> 2021</div>
+                                            <div class="car-detail"><span>Цвет:</span> Синий</div>
+                                            <div class="car-detail"><span>КПП:</span> Робот</div>
+                                            <div class="car-detail"><span>Пробег:</span> 45 000 км</div>
+                                            <div class="car-detail"><span>В наличии:</span> 2 шт.</div>
+                                        </div>
+                                        <p style="color: #666; margin-bottom: 10px;">Практичный и вместительный семейный автомобиль с просторным багажником...</p>
+                                        <div class="price-section">
+                                            <span class="price-original">2 200 000 ₽</span>
+                                            <span class="price-final">1 980 000 ₽</span>
+                                            <span class="discount-badge">-10%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <div>
+                                <strong>Правила оформления карточек автомобилей:</strong>
+                                <ul>
+                                    <li><strong>Скидка > 15%</strong> → фон карточки <span class="color-swatch"><span class="color-box" style="background: #4CAF50; width: 25px; height: 25px;"></span> #4CAF50</span> (зелёный)</li>
+                                    <li><strong>Количество = 0</strong> → фон карточки голубой (#e3f2fd)</li>
+                                    <li><strong>Есть скидка</strong> → старая цена <span style="text-decoration: line-through; color: red;">перечёркнута красным</span>, новая цена чёрным</li>
+                                    <li><strong>Нет фото</strong> → показать picture.png (заглушка из ресурсов)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="instruction-block">
+                            <h3>Обязательные элементы карточки</h3>
+                            <ul>
+                                <li>📷 Фото автомобиля (или заглушка)</li>
+                                <li>🏷️ Марка и модель</li>
+                                <li>📦 Категория (тип кузова)</li>
+                                <li>📝 Описание</li>
+                                <li>📅 Год выпуска</li>
+                                <li>🎨 Цвет</li>
+                                <li>⚙️ Тип КПП</li>
+                                <li>🚚 Поставщик</li>
+                                <li>💰 Цена (с учётом скидки)</li>
+                                <li>🛣️ Пробег</li>
+                                <li>📊 Количество в наличии</li>
+                                <li>🏷️ Действующая скидка (если есть)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Шаблон списка заказов</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="template-preview">
+                            <div class="template-header">
+                                <h4>📋 АвтоМир - Заказы</h4>
+                                <div class="user-info">👤 Администратор А.А.</div>
+                            </div>
+                            <div class="template-body">
+                                <div class="filter-bar">
+                                    <button class="btn btn-secondary">← Назад к автомобилям</button>
+                                    <div style="flex: 1;"></div>
+                                    <button class="btn btn-primary">+ Добавить заказ</button>
+                                </div>
+
+                                <table class="order-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Артикул</th>
+                                            <th>Статус</th>
+                                            <th>Автомобиль</th>
+                                            <th>VIN</th>
+                                            <th>Клиент</th>
+                                            <th>Телефон</th>
+                                            <th>Дата заказа</th>
+                                            <th>Дата выдачи</th>
+                                            <th>Сумма</th>
+                                            <th>Предоплата</th>
+                                            <th>Действия</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>ORD-00001</strong></td>
+                                            <td><span class="status-badge status-new">Новый</span></td>
+                                            <td>Toyota Camry</td>
+                                            <td>JTDKN3DU5A0000001</td>
+                                            <td>Иванов Иван Иванович</td>
+                                            <td>+7 (999) 123-45-67</td>
+                                            <td>15.01.2024</td>
+                                            <td>—</td>
+                                            <td>2 850 000 ₽</td>
+                                            <td>285 000 ₽</td>
+                                            <td>
+                                                <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">✏️</button>
+                                                <button class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;">🗑️</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>ORD-00002</strong></td>
+                                            <td><span class="status-badge status-process">В обработке</span></td>
+                                            <td>BMW X5</td>
+                                            <td>WBAPH5C55BA000002</td>
+                                            <td>Петров Пётр Петрович</td>
+                                            <td>+7 (999) 234-56-78</td>
+                                            <td>10.01.2024</td>
+                                            <td>25.01.2024</td>
+                                            <td>5 200 000 ₽</td>
+                                            <td>1 000 000 ₽</td>
+                                            <td>
+                                                <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">✏️</button>
+                                                <button class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;">🗑️</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>ORD-00003</strong></td>
+                                            <td><span class="status-badge status-complete">Завершен</span></td>
+                                            <td>Volkswagen Passat</td>
+                                            <td>WVWZZZ3CZWE000003</td>
+                                            <td>Сидоров Сидор Сидорович</td>
+                                            <td>+7 (999) 345-67-89</td>
+                                            <td>05.01.2024</td>
+                                            <td>12.01.2024</td>
+                                            <td>1 980 000 ₽</td>
+                                            <td>1 980 000 ₽</td>
+                                            <td>
+                                                <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">✏️</button>
+                                                <button class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;">🗑️</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>ORD-00004</strong></td>
+                                            <td><span class="status-badge" style="background: #ffebee; color: #c62828;">Отменен</span></td>
+                                            <td>Audi A4</td>
+                                            <td>WAUZZZ8K9DA000004</td>
+                                            <td>Козлова Анна Викторовна</td>
+                                            <td>+7 (999) 456-78-90</td>
+                                            <td>03.01.2024</td>
+                                            <td>—</td>
+                                            <td>3 200 000 ₽</td>
+                                            <td>320 000 ₽</td>
+                                            <td>
+                                                <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">✏️</button>
+                                                <button class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;">🗑️</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <div>
+                                <strong>Столбцы таблицы заказов:</strong>
+                                <ul>
+                                    <li><strong>Артикул</strong> — уникальный номер заказа</li>
+                                    <li><strong>Статус</strong> — текущий статус с цветовым выделением</li>
+                                    <li><strong>Автомобиль</strong> — марка и модель</li>
+                                    <li><strong>VIN</strong> — идентификационный номер</li>
+                                    <li><strong>Клиент</strong> — ФИО покупателя</li>
+                                    <li><strong>Телефон</strong> — контактный номер</li>
+                                    <li><strong>Дата заказа</strong> — когда создан</li>
+                                    <li><strong>Дата выдачи</strong> — планируемая или фактическая</li>
+                                    <li><strong>Сумма</strong> — общая стоимость</li>
+                                    <li><strong>Предоплата</strong> — внесённый аванс</li>
+                                    <li><strong>Действия</strong> — кнопки редактирования и удаления (только для администратора)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="instruction-block">
+                            <h3>Цветовое кодирование статусов</h3>
+                            <table class="gost-table">
+                                <thead>
+                                    <tr>
+                                        <th>Статус</th>
+                                        <th>Цвет фона</th>
+                                        <th>Цвет текста</th>
+                                        <th>Пример</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Новый</td>
+                                        <td>#e3f2fd</td>
+                                        <td>#1976d2</td>
+                                        <td><span class="status-badge status-new">Новый</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>В обработке</td>
+                                        <td>#fff3e0</td>
+                                        <td>#f57c00</td>
+                                        <td><span class="status-badge status-process">В обработке</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Завершен</td>
+                                        <td>#e8f5e9</td>
+                                        <td>#388e3c</td>
+                                        <td><span class="status-badge status-complete">Завершен</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Отменен</td>
+                                        <td>#ffebee</td>
+                                        <td>#c62828</td>
+                                        <td><span class="status-badge" style="background: #ffebee; color: #c62828;">Отменен</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="warning-box">
+                            <div>
+                                <strong>Различия интерфейса по ролям:</strong>
+                                <ul>
+                                    <li><strong>Менеджер:</strong> Видит таблицу заказов БЕЗ столбца "Действия", БЕЗ кнопки "Добавить заказ"</li>
+                                    <li><strong>Администратор:</strong> Полный доступ — видит все кнопки управления</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="collapsible">Шаблон формы авторизации</button>
+                <div class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="template-preview" style="background: #1E3A5F; padding: 50px;">
+                            <div class="login-preview">
+                                <div class="logo">🚗 АвтоМир</div>
+                                <h3>Вход в систему</h3>
+                                <div class="form-group">
+                                    <input type="text" placeholder="Логин" style="width: 100%;">
+                                </div>
+                                <div class="form-group">
+                                    <input type="password" placeholder="Пароль" style="width: 100%;">
+                                </div>
+                                <button class="btn btn-primary" style="width: 100%; margin-bottom: 15px;">Войти</button>
+                                <a class="guest-link">Войти как гость</a>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <div>
+                                <strong>Элементы формы авторизации:</strong>
+                                <ul>
+                                    <li>🎨 Логотип компании (из ресурсов, не искажать!)</li>
+                                    <li>📝 Заголовок "Вход в систему"</li>
+                                    <li>👤 Поле для ввода логина</li>
+                                    <li>🔒 Поле для ввода пароля</li>
+                                    <li>🔘 Кнопка "Войти" (цвет #FF6B00)</li>
+                                    <li>🔗 Ссылка "Войти как гость"</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" onclick="showModule(4)">← Модуль 4</button>
+                    <button class="btn btn-primary" onclick="showModule(6)">Руководство по стилю →</button>
+                </div>
+            </div>
+
+            <!-- СТИЛИ -->
+            <div class="step-content" id="module6">
+                <div class="step-header">
+                    <h2>🎨 Руководство по стилю</h2>
+                    <p>Цвета, шрифты и правила оформления интерфейса</p>
+                </div>
+
+                <div class="instruction-block">
+                    <h3>Цветовая палитра</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 15px;">
+                        <div style="text-align: center;">
+                            <div class="color-box" style="width: 100px; height: 100px; background: #FFFFFF; margin: 0 auto;"></div>
+                            <p style="margin-top: 10px;"><strong>Основной фон</strong><br>#FFFFFF</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="color-box" style="width: 100px; height: 100px; background: #1E3A5F; margin: 0 auto;"></div>
+                            <p style="margin-top: 10px;"><strong>Дополнительный фон</strong><br>#1E3A5F</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="color-box" style="width: 100px; height: 100px; background: #FF6B00; margin: 0 auto;"></div>
+                            <p style="margin-top: 10px;"><strong>Акцент</strong><br>#FF6B00</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="color-box" style="width: 100px; height: 100px; background: #4CAF50; margin: 0 auto;"></div>
+                            <p style="margin-top: 10px;"><strong>Скидка >15%</strong><br>#4CAF50</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instruction-block">
+                    <h3>Шрифты</h3>
+                    <p style="font-family: 'Segoe UI', sans-serif; font-size: 24px; margin: 15px 0;">Segoe UI — основной шрифт приложения</p>
+                    <p>Использовать для всех текстовых элементов интерфейса.</p>
+                </div>
+
+                <div class="instruction-block">
+                    <h3>Правила именования в коде</h3>
+                    <table class="gost-table" style="margin-top: 15px;">
+                        <thead>
+                            <tr>
+                                <th>Язык</th>
+                                <th>Стиль</th>
+                                <th>Переменные</th>
+                                <th>Методы/Функции</th>
+                                <th>Классы</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>C#</td>
+                                <td>CamelCase</td>
+                                <td>carList, currentUser</td>
+                                <td>GetAllCars(), LoadData()</td>
+                                <td>CarService, MainWindow</td>
+                            </tr>
+                            <tr>
+                                <td>Java</td>
+                                <td>camelCase</td>
+                                <td>carList, currentUser</td>
+                                <td>getAllCars(), loadData()</td>
+                                <td>CarService, MainActivity</td>
+                            </tr>
+                            <tr>
+                                <td>Python</td>
+                                <td>snake_case</td>
+                                <td>car_list, current_user</td>
+                                <td>get_all_cars(), load_data()</td>
+                                <td>CarService, MainWindow</td>
+                            </tr>
+                            <tr>
+                                <td>1C</td>
+                                <td>Стандарт 1С</td>
+                                <td>СписокАвтомобилей</td>
+                                <td>ПолучитьВсеАвтомобили()</td>
+                                <td>—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="instruction-block">
+                    <h3>Обязательные элементы интерфейса</h3>
+                    <ul>
+                        <li>✅ <strong>Заголовок</strong> на каждом окне (странице)</li>
+                        <li>✅ <strong>Иконка приложения</strong> (из ресурсов)</li>
+                        <li>✅ <strong>Логотип</strong> на главной форме (из ресурсов, не искажать!)</li>
+                        <li>✅ <strong>ФИО пользователя</strong> в правом верхнем углу после авторизации</li>
+                        <li>✅ <strong>Кнопка выхода</strong> для возврата на форму авторизации</li>
+                        <li>✅ <strong>Кнопка "Назад"</strong> для навигации между окнами</li>
+                        <li>✅ <strong>Информативные сообщения</strong> об ошибках с иконками</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <div>
+                        <strong>Запрещено:</strong>
+                        <ul>
+                            <li>❌ Искажать логотип (изменять пропорции, цвет, изображение)</li>
+                            <li>❌ Использовать более одной команды в строке кода</li>
+                            <li>❌ Использовать неинформативные имена переменных (a, b, x1, temp123)</li>
+                            <li>❌ Оставлять закомментированный неиспользуемый код</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="success-box">
+                    <div>
+                        <strong>Рекомендации:</strong>
+                        <ul>
+                            <li>✨ Единообразное оформление всех окон</li>
+                            <li>✨ Понятные подписи к полям ввода</li>
+                            <li>✨ Визуальные подсказки для пользователя</li>
+                            <li>✨ Комментарии только в неочевидных местах</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" onclick="showModule(5)">← Шаблоны UI</button>
+                    <button class="btn btn-primary" onclick="showModule(1)">В начало ↺</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Показать модуль
+        function showModule(moduleNumber) {
+            // Скрыть все контенты
+            document.querySelectorAll('.step-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Показать выбранный
+            document.getElementById('module' + moduleNumber).classList.add('active');
+            
+            // Обновить табы
+            document.querySelectorAll('.module-tab').forEach((tab, index) => {
+                tab.classList.remove('active');
+                if (index === moduleNumber - 1) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Обновить прогресс-бар (только для модулей 1-4)
+            if (moduleNumber <= 4) {
+                document.querySelectorAll('.progress-step').forEach((step, index) => {
+                    step.classList.remove('active', 'completed');
+                    if (index < moduleNumber - 1) {
+                        step.classList.add('completed');
+                    } else if (index === moduleNumber - 1) {
+                        step.classList.add('active');
+                    }
+                });
+            }
+            
+            // Прокрутить вверх
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Раскрывающиеся блоки
+        document.querySelectorAll('.collapsible').forEach(button => {
+            button.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const content = this.nextElementSibling;
+                content.classList.toggle('show');
+            });
+        });
+
+        // Автоматическое сохранение чек-листа в localStorage
+        document.querySelectorAll('.checklist-item input[type="checkbox"]').forEach(checkbox => {
+            // Загрузка сохраненного состояния
+            const saved = localStorage.getItem(checkbox.id);
+            if (saved === 'true') {
+                checkbox.checked = true;
+            }
+            
+            // Сохранение при изменении
+            checkbox.addEventListener('change', function() {
+                localStorage.setItem(this.id, this.checked);
+            });
+        });
+
+        // Открыть первый collapsible в активном модуле при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            const activeModule = document.querySelector('.step-content.active');
+            if (activeModule) {
+                const firstCollapsible = activeModule.querySelector('.collapsible');
+                if (firstCollapsible && !firstCollapsible.classList.contains('active')) {
+                    firstCollapsible.click();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
